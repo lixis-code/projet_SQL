@@ -30,7 +30,8 @@ erDiagram
     FILM {
         int id_film PK
         text titre UK
-        time duree
+        int annee_sortie
+        int duree
     }
 
     FILM_GENRE {
@@ -39,6 +40,7 @@ erDiagram
     }
 
     SEANCE {
+        int id_seance PK
         int id_salle FK
         int id_film FK
         date date_seance

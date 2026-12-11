@@ -9,8 +9,8 @@ la base de donner permettra a un utilisateur (depuis le site) d'avoir la liste d
 - un cinema peut avoir plusieurs salles
 - une salle est ratacher a un cinema
 - une salle possede une capaciter 
-- une seance a une salle, un film, un prix, une date et une heure de debut
-- un film a un titre unique, une duré et au moins 1 genre
+- une seance a une salle, un film, un prix (defini ou a confirmer), une date et une heure de debut
+- un film a un titre unique, une duré (en minute), une date de sortie et au moins 1 genre
 - un genre est unique
 - un prix et une capaciter sont strictement possitif
 - un film ne peut pas avoir 2 fois le meme genre
