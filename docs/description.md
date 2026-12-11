@@ -14,6 +14,7 @@ la base de donner permettra a un utilisateur (depuis le site) d'avoir la liste d
 - un genre est unique
 - un prix et une capaciter sont strictement possitif
 - un film ne peut pas avoir 2 fois le meme genre
+- une seance possede un nombre de place vendu (initialiser a 0)
 
 ## Hypothèses
 - Une sceance ne projete qu'un film, pas de double programmes

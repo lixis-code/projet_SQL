@@ -46,6 +46,7 @@ erDiagram
         date date_seance
         time heure_debut
         int prix
+        int place_vendu
     }
 
     VILLE ||--o{ CINEMA : "est situe dans"
