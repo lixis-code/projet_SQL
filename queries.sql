@@ -7,14 +7,20 @@
 
 -- Q1 Séances de la semaine et prix moyen, pour chaque cinéma (cinema, nb_seances, prix_moyen)
 -- Semaine = de lundi 11/01 à 00:00 (inclus) à lundi 18/01 à 00:00 (exclu).
--- un cinéma sans séance cette semaine n'apparaît pas.
-SELECT cinema,
-    COUNT(*)           AS nb_seances,
-    ROUND(AVG(prix), 2) AS prix_moyen
-FROM v_seance
-WHERE debut >= TIMESTAMP '2027-01-11 00:00'
-    AND debut <  TIMESTAMP '2027-01-18 00:00'
-GROUP BY cinema;
+-- On part de v_cinema (LEFT JOIN) pour garder les cinémas sans séance dans
+-- la semaine : ils sortent avec 0 séance et un prix moyen NULL.
+-- Le filtre sur la semaine est dans le ON, pas dans un WHERE, sinon le
+-- LEFT JOIN redeviendrait une jointure interne.
+-- AVG ignore les prix inconnus (NULL), mais COUNT(s.film) compte la séance.
+SELECT c.cinema,
+    COUNT(s.film)         AS nb_seances,
+    ROUND(AVG(s.prix), 2) AS prix_moyen
+FROM v_cinema c
+LEFT JOIN v_seance s
+    ON s.cinema = c.cinema
+    AND s.debut >= TIMESTAMP '2027-01-11 00:00'
+    AND s.debut <  TIMESTAMP '2027-01-18 00:00'
+GROUP BY c.cinema;
 
 
 -- Q2 Séance la moins remplie, ex æquo compris (cinema, salle, film, debut, taux_remplissage)
@@ -35,7 +41,8 @@ FROM v_seance
 WHERE debut >= TIMESTAMP '2027-01-11 00:00'
     AND debut <  TIMESTAMP '2027-01-18 00:00'
 GROUP BY film
-HAVING COUNT(DISTINCT cinema) >= 3;
+HAVING COUNT(DISTINCT cinema) >= 3
+ORDER BY nb_cinemas DESC, film;
 
 
 -- Q4 Films sans aucune séance de la semaine à moins de 7 € (film)
