@@ -146,6 +146,21 @@ INSERT INTO seance (id_salle, id_film, date_seance, heure_debut, prix) SELECT -1
 -- @refuse séance : le film doit exister (clé étrangère)
 INSERT INTO seance (id_salle, id_film, date_seance, heure_debut, prix) SELECT id_salle, -1, DATE '2027-01-12', TIME '20:30', 10 FROM salle LIMIT 1;
 
+-- @refuse séance : une salle ne commence pas deux séances au même moment (UNIQUE)
+INSERT INTO seance (id_salle, id_film, date_seance, heure_debut, prix) SELECT id_salle, id_film, date_seance, heure_debut, 10 FROM seance LIMIT 1;
+
+-- @accepte séance : la même salle peut avoir une autre séance le même jour, à une autre heure
+INSERT INTO seance (id_salle, id_film, date_seance, heure_debut, prix) SELECT id_salle, id_film, date_seance, heure_debut + INTERVAL '1 minute', 10 FROM seance LIMIT 1;
+
+-- @accepte séance : deux salles différentes peuvent commencer une séance au même moment
+INSERT INTO seance (id_salle, id_film, date_seance, heure_debut, prix) SELECT sa.id_salle, se.id_film, se.date_seance, se.heure_debut, 10 FROM seance se JOIN salle sa ON sa.id_salle <> se.id_salle WHERE NOT EXISTS (SELECT 1 FROM seance x WHERE x.id_salle = sa.id_salle AND x.date_seance = se.date_seance AND x.heure_debut = se.heure_debut) LIMIT 1;
+
+-- @accepte séance : un prix avec des centimes est valide
+INSERT INTO seance (id_salle, id_film, date_seance, heure_debut, prix) SELECT s.id_salle, f.id_film, DATE '2027-01-12', TIME '20:30', 7.50 FROM salle s CROSS JOIN film f LIMIT 1;
+
+-- @refuse séance : un prix négatif avec des centimes est refusé
+INSERT INTO seance (id_salle, id_film, date_seance, heure_debut, prix) SELECT s.id_salle, f.id_film, DATE '2027-01-12', TIME '20:30', -0.50 FROM salle s CROSS JOIN film f LIMIT 1;
+
 -- @accepte séance : un prix de 1 est valide (cas limite)
 INSERT INTO seance (id_salle, id_film, date_seance, heure_debut, prix) SELECT s.id_salle, f.id_film, DATE '2027-01-12', TIME '20:30', 1 FROM salle s CROSS JOIN film f LIMIT 1;
 

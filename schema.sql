@@ -51,8 +51,12 @@ CREATE TABLE seance (
     id_film     INT  NOT NULL REFERENCES film (id_film),
     date_seance DATE NOT NULL,
     heure_debut TIME NOT NULL,
-    prix        INT CHECK (prix > 0),
-    places_vendues INT NOT NULL DEFAULT 0 CHECK (places_vendues >= 0)
+    -- NUMERIC(6,2) : prix en euros avec centimes (ex. 7.50), sans erreur
+    -- d'arrondi. NULL = prix à confirmer.
+    prix        NUMERIC(6, 2) CHECK (prix > 0),
+    places_vendues INT NOT NULL DEFAULT 0 CHECK (places_vendues >= 0),
+    -- Une salle ne commence pas deux séances au même moment.
+    UNIQUE (id_salle, date_seance, heure_debut)
 );
 
 -- ---------------------------------------------------------------------

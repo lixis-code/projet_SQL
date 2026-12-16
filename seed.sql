@@ -74,7 +74,7 @@ INSERT INTO film_genre (id_film, id_genre) VALUES
 
 -- ---------------------------------------------------------------------
 -- Séances : (id_salle, id_film, date_seance, heure_debut, prix, places_vendues)
--- Les prix sont en euros entiers.
+-- Les prix sont en euros (centimes possibles, ex. 7.50).
 -- ---------------------------------------------------------------------
 
 -- cas : film projeté dans 3 cinémas dans la semaine
